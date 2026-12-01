@@ -1,0 +1,11 @@
+# secrets
+.env
+.env.*
+
+# puzzle content: AoC asks people not to republish it
+day*/**/input*.txt
+day*/**/example*.txt
+day*/**/*.md
+
+# local state
+node_modules/

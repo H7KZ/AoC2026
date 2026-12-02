@@ -15,5 +15,6 @@ Rerun on every save: `node --watch day01/main.js`
 Import as `#lib/<file>.js`. Tests: `npm test`.
 
 ```
-lib/parse.js    read, lines, blocks, int, ints, uints, digits
+lib/parse.js    read, lines, blocks
+lib/bench.js    bench, table, duration
 ```

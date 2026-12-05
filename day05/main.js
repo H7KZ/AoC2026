@@ -3,7 +3,7 @@
 import { read } from "#lib/parse.js"
 import { bench, table } from "#lib/bench.js"
 
-const input = read(import.meta.dirname, "example.txt") // or "input.txt"
+const input = read(import.meta.dirname, "input.txt") // or "input.txt"
 
 const Operations = {
   NUMBER: Symbol("NUMBER"),
@@ -14,13 +14,10 @@ const Operations = {
   BKSP: Symbol("BKSP")
 }
 
-part1(input)
-part2(input)
-
-// table([
-//   bench("Part 1", () => part1(input)),
-//   bench("Part 2", () => part2(input)),
-// ])
+table([
+  bench("Part 1", () => part1(input)),
+  bench("Part 2", () => part2(input)),
+])
 
 function part1(input) {
   const buttons = input.split(" ").map(parseButton)
@@ -51,37 +48,27 @@ function part1(input) {
 function part2(input) {
   const buttons = input.split(" ").map(parseButton)
 
-  let knownNumbers = new Set()
+  const visitedNumbers = [0]
 
-  // variations with repetition n=buttons.length, r=buttons.length
-  const generateVariations = (current, length) => {
-    if (current.length === length) {
-      let number = 0
+  while (true) {
+    const lastLength = visitedNumbers.length
 
-      for (const button of current) {
-        const newNumber = microwave(number, button)
+    for (const visited of visitedNumbers) {
+      for (const button of buttons) {
+        const newNumber = microwave(visited, button)
 
         if (newNumber >= 10_000) continue
 
-        number = newNumber
+        if (!visitedNumbers.includes(newNumber)) {
+          visitedNumbers.push(newNumber)
+        }
       }
-      
-      knownNumbers.add(number)
+    }
 
-      return
-    }
-    for (let i = 0; i < buttons.length; i++) {
-      current.push(buttons[i])
-      generateVariations(current, length)
-      current.pop()
-    }
+    if (visitedNumbers.length === lastLength) break
   }
 
-  for (let length = 1; length <= buttons.length; length++) {
-    generateVariations([], length)
-  }
-
-  const sum = Array.from(knownNumbers).reduce((acc, curr) => acc + curr, 0)
+  const sum = visitedNumbers.reduce((acc, curr) => acc + curr, 0)
 
   console.log("Part 2:", sum)
 }
